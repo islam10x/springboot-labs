@@ -1,5 +1,6 @@
 package org.horizon.springlab1.repository;
 
+import org.horizon.springlab1.model.Author;
 import org.horizon.springlab1.model.Book;
 import org.springframework.stereotype.Repository;
 
@@ -59,8 +60,8 @@ public class BookRepositoryList {
         return theBooks;
     }
 
-    public List<String> getUniqueAuthors(){
-        List<String> authors = new ArrayList<>();
+    public List<Author> getUniqueAuthors(){
+        List<Author> authors = new ArrayList<>();
         for (Book book : books) {
             if(!authors.contains(book.getAuthor())){
                 authors.add(book.getAuthor());

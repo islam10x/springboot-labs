@@ -8,9 +8,13 @@ import java.util.List;
 public interface BookRepository extends JpaRepository<Book, Long> {
 
     boolean existsByTitle(String title);
+
     boolean existsByIsbn(String isbn);
+
     void deleteByIsbn(String isbn);
+
     int countByCategory(String Category);
 
+    List<Book> findByCategory(String Category);
 
 }

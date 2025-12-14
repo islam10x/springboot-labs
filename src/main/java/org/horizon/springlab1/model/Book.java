@@ -2,83 +2,46 @@ package org.horizon.springlab1.model;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 import lombok.Data;
-import lombok.Getter;
 
-@Data
+import java.util.HashSet;
+import java.util.Set;
+
+
 @Entity
 @Table(name = "books")
+@Data
 public class Book {
-    @Getter
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
-    @Column
-    @NotBlank(message = "Title cannot be blank") private String title;
-    @Column
-    @NotBlank(message ="author cannot be null") private String author;
+    private Integer id;
+
+    private String title;
+
+    @ManyToOne
+    @JoinColumn(name="author_id")
+    private Author author;
+
     @Column(unique=true)
-    @NotBlank(message ="isbn cannot be null") @Pattern(regexp = "^\\d{2}-\\d{3}-\\d{3}$", message = "ISBN must be in the format xx-xxx-xxx") private String isbn;
-    @Column
-    @Min(value = 0, message = "Price must be greater than 0") private double price;
-    @Column
-    private String category;
-    @Column
-    @Min(value = 0, message = "quantity must be greater than 0") private int quantity;
-
-    public String getTitle() {
-        return title;
-    }
-
-    public @NotBlank(message = "author cannot be null") String getAuthor() {
-        return author;
-    }
-
-    public @NotBlank(message = "isbn cannot be null") @Pattern(regexp = "^\\d{2}-\\d{3}-\\d{3}$", message = "ISBN must be in the format xx-xxx-xxx") String getIsbn() {
-        return isbn;
-    }
+    private String isbn;
 
     @Min(value = 0, message = "Price must be greater than 0")
-    public double getPrice() {
-        return price;
-    }
+    private double price;
+
+    private String category;
 
     @Min(value = 0, message = "quantity must be greater than 0")
-    public int getQuantity() {
-        return quantity;
-    }
+    private int quantity;
 
-    public String getCategory() {
-        return category;
-    }
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(@NotNull(message = "ID cannot be null") Long id) {
-        this.id = id;
-    }
-
-    public void setTitle(@NotBlank(message = "Title cannot be blank") String title) {
-        this.title = title;
-    }
-
-    public void setAuthor(@NotBlank(message = "author cannot be null") String author) {
-        this.author = author;
-    }
-
-    public void setPrice(@Min(value = 0, message = "Price must be greater than 0") double price) {
-        this.price = price;
-    }
-
-    public void setIsbn(@NotBlank(message = "isbn cannot be null") @Pattern(regexp = "^\\d{2}-\\d{3}-\\d{3}$", message = "ISBN must be in the format xx-xxx-xxx") String isbn) {
-        this.isbn = isbn;
-    }
-
-    public void setCategory(String category) {
-        this.category = category;
-    }
-
-    public void setQuantity(@Min(value = 0, message = "quantity must be greater than 0") int quantity) {
-        this.quantity = quantity;
-    }
+    @ManyToOne
+    @JoinColumn(name="publisher_id")
+    private Publisher publisher;
+    @ManyToMany
+    @JoinTable(
+            name = "book_tag",
+            joinColumns = @JoinColumn(name = "id"),
+            inverseJoinColumns = @JoinColumn(name = "tag_id")
+    )
+    private Set<Tag> tags = new HashSet<>();
 }
+
